@@ -14,6 +14,9 @@ O repositório é publicado direto na pasta pública do site.
    - Antes do commit, conferir com `git diff --stat` / `git show --stat` que cada arquivo mudou só o esperado.
 5. **Commit e push:** o Claude Code faz o commit local e **nunca faz push**. O push e a publicação são feitos pelo Almiro.
 6. **Nada de dados pessoais ou comerciais** neste repositório, nem em exemplos: nada de nomes de embaixadores, e-mails, telefones ou PayPal. Nos exemplos, usar `?ref=SAMPLE`.
+   - **Exceção: depoimentos de clientes.** Depoimento com nome completo e nome da empresa só entra no site com autorização escrita do próprio cliente.
+   - O depoimento de Weslee Ferron (Ink & Thread Solutions), na seção `#reviews` das 5 homes (commit `09aa35f`), foi autorizado por e-mail em 07/12/2026. A autorização vale só para o texto, com o nome e a empresa: sem fotos, sem o nome do rapaz, da universidade ou da escola, e sem número de pedido.
+   - Esse depoimento **não** deve ser removido nem anonimizado por causa da regra 6.
 7. **Documentação (`.md`) nunca deve ficar acessível pelo navegador.** A regra 5 do `.htaccess` nega o acesso a qualquer arquivo `.md` (resposta 403). Não remover essa regra.
 
 ### Versões atuais (`?v=`)
@@ -35,6 +38,19 @@ O repositório é publicado direto na pasta pública do site.
 1. `git push origin main`, feito pelo Almiro.
 2. No servidor, `git pull` na pasta do site.
 3. Limpar o cache no Site Tools do SiteGround (Speed → Caching → Flush). A limpeza pela linha de comando não funciona.
+   - **Cache das páginas estáticas (aprendido em 07/12/2026, commit `09aa35f`):** o `wp sg purge` sem argumento, rodado em `public_html/app`, limpa só o cache do WordPress em `/app`. As páginas estáticas da raiz (`index.html` e as homes `de/`, `fr/`, `es/`, `it/`) continuam servidas pelo cache dinâmico do SiteGround (cabeçalho `x-proxy-cache-info`).
+   - Sintoma: depois do `git pull` o arquivo no servidor está certo, mas a URL normal ainda mostra a versão antiga, e a mesma URL com `?nocache=1` mostra a nova.
+   - O que resolveu em 07/12/2026: no SSH, na pasta `/home/customer/www/puncher.com/public_html/app`, um `wp sg purge` com a URL de cada home (com `https` e barra no fim):
+     ```
+     wp sg purge https://puncher.com/
+     wp sg purge https://puncher.com/de/
+     wp sg purge https://puncher.com/fr/
+     wp sg purge https://puncher.com/es/
+     wp sg purge https://puncher.com/it/
+     ```
+     Ou seja, a linha de comando funciona **com a URL**; sem argumento, não. O Flush no Site Tools continua sendo a alternativa.
+   - Como conferir pelo SSH (deve dar `1` quando o cache estiver limpo):
+     `curl -s "https://puncher.com/" | grep -c "TEXTO_NOVO"`
 
 ## Consentimento de cookies (`js/consent.js`)
 
