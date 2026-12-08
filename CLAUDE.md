@@ -18,6 +18,7 @@ O repositório é publicado direto na pasta pública do site.
    - O depoimento de Weslee Ferron (Ink & Thread Solutions), na seção `#reviews` das 5 homes (commit `09aa35f`), foi autorizado por e-mail em 07/12/2026. A autorização vale só para o texto, com o nome e a empresa: sem fotos, sem o nome do rapaz, da universidade ou da escola, e sem número de pedido.
    - Esse depoimento **não** deve ser removido nem anonimizado por causa da regra 6.
 7. **Documentação (`.md`) nunca deve ficar acessível pelo navegador.** A regra 5 do `.htaccess` nega o acesso a qualquer arquivo `.md` (resposta 403). Não remover essa regra.
+8. **Depoimentos são só texto visível.** O JSON-LD não deve voltar a ter `Review` nem `aggregateRating` (removidos em `9a52378`): sem nota, estrelas ou datas.
 
 ### Versões atuais (`?v=`)
 
